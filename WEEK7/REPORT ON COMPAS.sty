@@ -1,0 +1,9 @@
+The COMPAS Recidivism Dataset is widely used to predict the likelihood that an individual will reoffend. However, previous research has shown that the model can exhibit racial bias. Using IBM’s AI Fairness 360 toolkit, I audited the dataset to examine whether disparities exist between Caucasian and African-American defendants.
+
+The initial BinaryLabelDatasetMetric revealed a notable mean difference in favorable outcomes, indicating that African-American defendants received fewer favorable classifications than Caucasian defendants. This suggests unequal distribution of predicted “low risk” labels across racial groups.
+
+Next, I trained a logistic regression classifier and evaluated the false positive rates (FPR) for each group. The results showed that African-American defendants experienced a substantially higher FPR than Caucasian defendants, meaning they were more likely to be incorrectly labeled as high risk despite not reoffending. This is a critical fairness concern because false positives can lead to harsher sentences or parole denial.
+
+To address these disparities, several remediation steps are recommended. First, pre-processing techniques such as reweighing or disparate impact removal can rebalance the training dataset to reduce structural bias. Second, in-processing methods like adversarial debiasing can constrain the model to produce equitable outcomes during training. Third, post-processing approaches, including equalized odds adjustments, can correct unequal error rates after predictions are generated.
+
+Finally, fairness evaluation must be ongoing rather than one-time. Models should be regularly audited, and their results should be transparent to stakeholders, including affected communities and oversight bodies. Implementing these steps can help ensure that risk assessment tools like COMPAS operate more equitably and responsibly.
